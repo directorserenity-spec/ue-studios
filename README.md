@@ -1,23 +1,22 @@
 # UE Studios
 
-Private editorial review build for Urban Edge Studios in Limassol. The homepage, six session landing pages, three audience landing pages, studio hire, house show and session planner are pre-rendered HTML in English, Greek and Russian (39 pages). English keeps its existing URLs. Greek uses `/el/` and Russian uses `/ru/`, followed by the same service path.
+Source for [UE Studios in Limassol](https://uestudios.com.cy/). All 13 routes have English, Greek and Russian editions. The public URLs use the bare domain, with /el/ and /ru/ for Greek and Russian.
 
-## Edit and review
+## Editing the site
 
-Use Node 20 or newer. Run `npm run build` followed by `npm run check`. No external packages or network access are needed. Serve the generated `dist/` directory with a local static server to review navigation and the planner.
+Use Node.js 20 or newer. No npm dependencies are required. Edit the service information and rates in `src/content.mjs`, templates in `build.mjs`, and the matching strings in `src/locales/el.json` and `src/locales/ru.json`. Shared CSS, images and browser code live in `src/assets/`. The [keyword map](SEO-KEYWORDS.md) documents search intent by language. The planner creates a local download. It does not submit personal details or take payments.
 
-- Edit service titles, descriptions, content and pilot pricing in `src/content.mjs`.
-- Review the page-specific search phrases and intent in [SEO-KEYWORDS.md](SEO-KEYWORDS.md). Update the corresponding Greek and Russian copy in `src/locales/el.json` and `src/locales/ru.json` whenever English text changes. Missing translations stop the build.
-- Edit shared templates, homepage, rates, house show and planner copy in `build.mjs`.
-- Edit styling and browser interactions in `src/assets/`. The existing set illustration lives in `src/templates/set.svg`.
-- The session planner downloads a personal text brief. Contact submission, live availability and payment are not enabled.
+Work in a branch and open a pull request against main. Run `npm run build && npm run check` for a non-indexable preview. Use an HTTP server pointed at dist to review it. The preview intentionally omits the sitemap.
 
-## GitHub and Vercel review
+## SiteGround release
 
-Keep the source in the dedicated `directorserenity-spec/ue-studios` repository. Import that repository into Vercel, use the project root, and use the included `vercel.json`. Use a review branch, separate from the configured production branch. Confirm Vercel Deployment Protection for the intended audience before sharing a preview. Do not attach the public domain until approval.
+On Linux or macOS with zip and unzip installed, run `npm run release`. The script cleans the build directory, generates the production pages and validates the 39 routes, metadata, links, language alternates, robots rules and sitemap. It produces `releases/ue-studios-siteground.zip` and its SHA-256 checksum. The production files are at the root of that ZIP. Only generated static files belong in the web root.
 
-Preview builds default to noindex, with self-canonicals and reciprocal hreflang links scoped to the preview hostname. The Vercel preview uses `VERCEL_URL` automatically. For another preview host, set `UE_PREVIEW_ORIGIN`. The review build omits the sitemap. When Chris approves the domain, pricing, enquiry channel and release, set `UE_PUBLIC_LAUNCH=true` and `UE_PUBLIC_ORIGIN=https://<approved-domain>` **only for the production environment**, then rebuild. The production build writes self-referencing canonicals, social URLs, a 39-URL sitemap with all language alternates and robots.txt. Remove the pre-launch UI and replace the local-only planner with the approved enquiry workflow before release.
+The GitHub workflow checks pull requests and builds the release on main. Download the artifact for the chosen main commit, unpack the outer GitHub download, and use the inner site ZIP. Verify with `sha256sum -c ue-studios-siteground.zip.sha256` in the same folder. Deployment to SiteGround is manual. A merge alone does not publish to the live domain.
 
-## Art and claims
+1. Back up the current SiteGround document root and retain the prior release outside public_html. Keep server configuration, certificate challenges and ownership verification files.
+2. Upload the site ZIP outside public_html in Site Tools and extract it. Open the extracted folder and copy its contents into the document root of uestudios.com.cy. Do not copy the repository, the enclosing folder or the ZIP into the public site. Check for an existing index.php or rewrite rules that could override index.html before replacing anything.
+3. Test the new origin before switching traffic. Verify the homepage, /el/, /ru/, /podcast-studio/, /contact/, an image, /robots.txt and /sitemap.xml. Confirm HTTPS for the bare domain and www. Use the same URLs on subsequent releases. Retain all mail, ownership and DNS verification records.
+4. After release, clear the site cache if enabled, repeat the checks publicly and review the sitemap in Search Console. If a release fails, restore the previous backup and check again. For the first transfer, retain the previous host and its DNS values until the switch has settled.
 
-The interview-room hero, camera detail and DJ detail are labelled illustrative concepts. The Mackie ProFX12v3+ photo shows the owner's equipment. Replace concepts with cleared images and footage from the actual room before the public launch. Verify address, access, rates and VAT, evening hours, DJ setup, full-length camera recording and transfer before making guarantees.
+The initial transfer preserves the existing preview labels, proposed rates and illustrative room images. Changes to booking, wording or prices are separate editorial releases.

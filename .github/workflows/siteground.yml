@@ -1,0 +1,30 @@
+name: Build SiteGround release
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm run build && npm run check
+      - run: npm run release
+      - uses: actions/upload-artifact@v4
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          name: ue-studios-${{ github.sha }}
+          path: |
+            releases/ue-studios-siteground.zip
+            releases/ue-studios-siteground.zip.sha256
+          if-no-files-found: error
+          retention-days: 30
