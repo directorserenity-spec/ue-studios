@@ -1,0 +1,41 @@
+name: Check SiteGround origin
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/check-origin.yml'
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm run release
+      - name: Check both certificates and all production files before DNS changes
+        shell: bash
+        run: |
+          set -euo pipefail
+          origin=35.214.223.43
+          check_file() {
+            local host="$1" file="$2" uri target status
+            uri="/${file%index.html}"
+            target="https://$host$uri"
+            status=$(curl --silent --show-error --compressed --connect-timeout 10 --max-time 25 --retry 2 \
+              --resolve "$host:443:$origin" -o "$RUNNER_TEMP/ue-response" -w '%{http_code} %{remote_ip}' "$target")
+            echo "$status $target"
+            [[ "$status" == "200 $origin" ]] || return 1
+            cmp "dist/$file" "$RUNNER_TEMP/ue-response"
+          }
+          check_file www.uestudios.com.cy index.html
+          while read -r file; do
+            check_file uestudios.com.cy "$file"
+          done < <(find dist -type f -printf '%P\n' | sort)
+          echo "Verified all release files on the SiteGround origin over HTTPS."
