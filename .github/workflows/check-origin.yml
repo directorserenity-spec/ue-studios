@@ -19,7 +19,7 @@ jobs:
         with:
           node-version: '22'
       - run: npm run release
-      - name: Check both certificates and all production files before DNS changes
+      - name: Verify both certificates and compare the deployed files with this release
         shell: bash
         run: |
           set -euo pipefail
@@ -39,3 +39,27 @@ jobs:
             check_file uestudios.com.cy "$file"
           done < <(find dist -type f -printf '%P\n' | sort)
           echo "Verified all release files on the SiteGround origin over HTTPS."
+      - name: Verify HTTPS redirects, DNS and public sitemap
+        shell: bash
+        run: |
+          set -euo pipefail
+          domain=uestudios.com.cy
+          origin=35.214.223.43
+          for host in "$domain" "www.$domain"; do
+            result=$(curl -sS --connect-timeout 10 --max-time 25 --retry 2 --resolve "$host:80:$origin" -o /dev/null -w '%{http_code} %{redirect_url}' "http://$host/")
+            echo "SiteGround redirect for $host = $result"
+            [[ "$result" =~ ^30[1278]\ https://(www\.)?uestudios\.com\.cy/ ]]
+            getent ahostsv4 "$host" | awk '{print $1}' | sort -u
+            curl -fsS --compressed --max-time 25 --retry 2 -o /dev/null -w 'Public %{url_effective} %{http_code} %{remote_ip}\n' "https://$host/"
+          done
+          if command -v dig >/dev/null; then
+            for ns in ns1.siteground.net ns2.siteground.net; do
+              echo "Authoritative records from $ns"
+              dig +time=4 +tries=1 +short @"$ns" "$domain" A || echo "DNS query unavailable"
+              dig +time=4 +tries=1 +short @"$ns" "www.$domain" CNAME || echo "DNS query unavailable"
+            done
+          fi
+          for file in robots.txt sitemap.xml; do
+            curl -fsS --compressed --max-time 25 --retry 2 -o "$RUNNER_TEMP/ue-public" -w 'Public %{url_effective} %{http_code} %{remote_ip}\n' "https://$domain/$file"
+            cmp "dist/$file" "$RUNNER_TEMP/ue-public"
+          done
