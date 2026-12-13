@@ -24,22 +24,33 @@ jobs:
         run: |
           set -euo pipefail
           origin=35.214.223.43
+          bad=0
           check_file() {
             local host="$1" file="$2" uri target status
             uri="/${file%index.html}"
             target="https://$host$uri"
             status=$(curl --silent --show-error --compressed --connect-timeout 10 --max-time 25 --retry 2 \
-              --resolve "$host:443:$origin" -o "$RUNNER_TEMP/ue-response" -w '%{http_code} %{remote_ip}' "$target")
+              --resolve "$host:443:$origin" -D "$RUNNER_TEMP/ue-headers" -o "$RUNNER_TEMP/ue-response" -w '%{http_code} %{remote_ip}' "$target")
             echo "$status $target"
-            [[ "$status" == "200 $origin" ]] || return 1
-            cmp "dist/$file" "$RUNNER_TEMP/ue-response"
+            if [[ "$status" != "200 $origin" ]]; then
+              grep -iE '^(HTTP/|content-type:|server:|retry-after:|x-proxy-cache:|x-sg-|cache-control:|x-robots-tag:)' "$RUNNER_TEMP/ue-headers" || true
+              grep -Eio '<title>[^<]{0,100}|captcha|verification required|siteground|robot check|please wait|anti-bot|access denied|blocked' "$RUNNER_TEMP/ue-response" | head -8 || true
+              bad=1
+              return 0
+            fi
+            cmp "dist/$file" "$RUNNER_TEMP/ue-response" || bad=1
           }
+          check_file uestudios.com.cy sitemap.xml
           check_file www.uestudios.com.cy index.html
+          if (( bad )); then exit 1; fi
           while read -r file; do
+            [[ "$file" == sitemap.xml ]] && continue
             check_file uestudios.com.cy "$file"
+            if (( bad )); then exit 1; fi
           done < <(find dist -type f -printf '%P\n' | sort)
           echo "Verified all release files on the SiteGround origin over HTTPS."
       - name: Verify HTTPS redirects, DNS and public sitemap
+        if: ${{ !cancelled() }}
         shell: bash
         run: |
           set -euo pipefail
