@@ -44,11 +44,14 @@ jobs:
           check_file www.uestudios.com.cy index.html
           if (( bad )); then exit 1; fi
           while read -r file; do
-            [[ "$file" == sitemap.xml ]] && continue
+            [[ "$file" == sitemap.xml || "$file" == booking.php ]] && continue
             check_file uestudios.com.cy "$file"
             if (( bad )); then exit 1; fi
           done < <(find dist -type f -printf '%P\n' | sort)
-          echo "Verified all release files on the SiteGround origin over HTTPS."
+          # A GET must never expose PHP source or send mail.
+          status=$(curl -sS --max-time 25 --resolve "uestudios.com.cy:443:$origin" -o /dev/null -w '%{http_code}' https://uestudios.com.cy/booking.php)
+          [[ "$status" == 405 ]]
+          echo "Verified static files and the POST-only booking endpoint over HTTPS."
       - name: Verify HTTPS redirects, DNS, public sitemap and favicon files
         if: ${{ !cancelled() }}
         shell: bash

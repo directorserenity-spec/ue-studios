@@ -8,9 +8,9 @@ export const services = [
     label:'Interview session', point:'One wide shot. A close-up on each speaker.', note:'Interview lounge · proposed set', cta:'Plan a podcast', plan:'assisted', look:'lounge',
     sections:[
       ['Before you sit down','Send the show name and let us know who’s taking part. A two-person conversation suits the lounge layout. If you have a third speaker, we’ll plan the seating and framing around all three microphones.'],
-      ['What you take home','The proposed €95 assisted hour includes the live-switched HD video and an audio copy of the mixed programme. If you want repeated takes removed or your intro added afterwards, choose the edited episode.'],
+      ['What you take home','The €95 assisted hour includes the live-switched HD video and an audio copy of the mixed programme. If you want repeated takes removed or your intro added afterwards, choose the edited episode.'],
       ['Bringing your own editor','Tell us which files your editor needs before the shoot. Individual camera recordings need a separate capture and transfer plan. Our standard session delivers the switched recording.']
-    ],faq:[['Which languages can we record an interview in?','You can record your interview in English, Greek or Russian. If you need captions in another language, tell us before filming so we can agree the edit.'],['Can I hire the podcast studio without a technician?','The proposed self-service hour is €55 for returning users who have completed an induction. If this is your first recording, start with the technician-led session.'],['Can we keep the same set for our next episode?','Yes. We can keep a reference for the chairs, lighting, camera positions and show graphic so the next conversation has a consistent look.']],related:['podcast-editing','business-video']
+    ],faq:[['Which languages can we record an interview in?','You can record your interview in English, Greek or Russian. If you need captions in another language, tell us before filming so we can agree the edit.'],['Can I hire the podcast studio without a technician?','The self-service hour is €55 for returning users who have completed an induction. If this is your first recording, start with the technician-led session.'],['Can we keep the same set for our next episode?','Yes. We can keep a reference for the chairs, lighting, camera positions and show graphic so the next conversation has a consistent look.']],related:['podcast-editing','business-video']
   },
   {
     slug:'youtube-filming',name:'YouTube & tutorials',short:'YouTube filming',code:'02',art:'frame',image:'camera-detail.webp',
@@ -22,7 +22,7 @@ export const services = [
     sections:[['A desk or a demo bench','Use the presenter desk for a straight-to-camera introduction or an interview. For a product walkthrough, leave space on the bench and frame a close shot of the part you’re explaining.'],
       ['Bring a running order','A list of steps is enough. Mark the bits that need a close-up and bring the actual items you’ll use. A barber showing a clipper adjustment needs a very different framing from someone demonstrating software.'],
       ['Record a series in one visit','If you’re filming a few short videos, send us the outlines first. We can keep the lighting and framing consistent and agree how long to allow for resets. Multiple edited videos are quoted by the deliverables.']],
-    faq:[['Is this a room I can use to film my own channel?','Yes. This is a physical recording space in Limassol for filming YouTube videos. You can plan an assisted shoot or discuss self-service after an induction.'],['Can I get a vertical version as well?','Tell us before filming so there’s room to crop the shot. The proposed rate for an edited vertical clip is €35.']],related:['business-video','podcast-editing']
+    faq:[['Is this a room I can use to film my own channel?','Yes. This is a physical recording space in Limassol for filming YouTube videos. You can plan an assisted shoot or discuss self-service after an induction.'],['Can I get a vertical version as well?','Tell us before filming so there’s room to crop the shot. The rate for an edited vertical clip is €35.']],related:['business-video','podcast-editing']
   },
   {
     slug:'business-video',name:'Business & agency content',short:'Business video',code:'03',art:'grid',image:'camera-detail.webp',
@@ -41,12 +41,12 @@ export const services = [
     title:'DJ Set Recording & Filming in Limassol | UE Studios',h1:'Film your DJ set in Limassol',
     meta:'Plan a filmed DJ set, a short promo video or an artist interview in Limassol, with three camera angles, a stereo feed and a lighting look for the session.',
     teaser:'Hands on the decks, the performer in frame and a stereo recording for the edit.',
-    intro:'A promoter watching your set wants to see you work. We’re developing a session with a wide performance shot, an angle on the decks and a clean stereo feed. It can start with an artist interview and run straight into the mix.',
+    intro:'A promoter watching your set wants to see you work. We film a wide shot of you and a close-up of the decks, with a clean stereo feed. It can start with an artist interview and run straight into the mix.',
     label:'Performance session',point:'The performer, the decks and the mix.',note:'DJ detail · illustration',cta:'Plan a DJ set',plan:'custom',look:'performance',
     sections:[['What to bring','Tell us which decks or controller you normally play on, how you bring your tracks and whether you need space for extra equipment. We’ll confirm the available setup before quoting.'],
       ['Choose the handoff','Some artists want the complete set. Others need a short promo cut for a promoter or three vertical excerpts. Pick the outputs before the session so we can frame for them and allow the right editing time.'],
       ['Recording and going live','A recorded set and a public stream require different preparation. For a live session we’ll agree the destination, confirm what music you can broadcast, and do a private sound and picture check first.']],
-    faq:[['How much does a filmed DJ set cost?','DJ sessions are quoted by set length, lighting, technician time and deliverables. The podcast rental figures are a separate price list.'],['Can I book the room just to practise?','Include that in your brief. The performance offer is being developed around recording, so an equipment list and an agreed room slot come first.']],related:['livestream-studio','podcast-editing']
+    faq:[['How much does a filmed DJ set cost?','DJ sessions are quoted by set length, lighting, technician time and deliverables. The podcast rental figures are a separate price list.'],['Can I book the room just to practise?','Tell us which equipment you need and when you’d like to practise. We’ll check availability and send you a quote.']],related:['livestream-studio','podcast-editing']
   },
   {
     slug:'livestream-studio',name:'Livestreams & webinars',short:'Livestreams',code:'05',art:'signal',image:'ue-mackie.webp',
@@ -57,18 +57,18 @@ export const services = [
     label:'Live broadcast',point:'A rehearsal, one destination and a replay.',note:'Audio desk · UE Studios equipment',cta:'Plan a livestream',plan:'live',look:'desk',
     sections:[['Before the broadcast','Choose the destination and nominate the person who controls the channel. Send us slides, speaker names and any video inserts so we can rehearse the opening and the handovers.'],
       ['While you’re presenting','The operator monitors the mixed sound, switches cameras on the ATEM Mini Pro and runs the agreed on-screen material. A presenter can concentrate on the guest or the audience questions.'],
-      ['After you finish','The proposed €195 pilot covers a technical rehearsal, up to an hour of broadcast to one destination and a local replay. Extra platforms, remote contributors and post-production need their own scope.']],
+      ['After you finish','The €195 livestream session covers a technical rehearsal, up to an hour of broadcast to one destination and a local replay. Extra platforms, remote contributors and post-production need their own scope.']],
     faq:[['Can a guest join remotely?','Include their location and platform when you plan the session. We’ll confirm a return-audio test before agreeing the live setup.'],['Can you help publish a prerecorded video instead?','Yes, that is a separate publishing task. Tell us the channel, release date and what files or captions need preparing.']],related:['business-video','podcast-studio']
   },
   {
     slug:'podcast-editing',name:'Editing & social clips',short:'Editing & clips',code:'06',art:'edit',image:'ue-mackie.webp',
     title:'Video Podcast Editing & Social Clips in Limassol | UE Studios',h1:'An episode and the clips to go with it',
-    meta:'Compare a switched recording, an edited video podcast and captioned vertical clips. See proposed episode editing scope and pilot prices at UE Studios.',
+    meta:'Compare a switched recording, an edited video podcast and captioned vertical clips. Compare editing options and rates at UE Studios.',
     teaser:'Trim the false start, add the credits and pull out the moment worth sharing.',
     intro:'Sometimes the live-switched recording is all you need. If the interview needs a tighter opening, a section removed or a few short clips, agree that with us before the cameras roll.',
     label:'Post-production',point:'Agree the cut before you start the clock.',note:'Audio desk · UE Studios equipment',cta:'Plan an edited episode',plan:'edited',look:'lounge',
-    sections:[['The episode edit','The €225 pilot includes a technician-led session and an edit of the switched video up to 30 finished minutes. Supply the intro and outro you want to use. One revision is included.'],
-      ['Clips for social media','A strong short clip usually answers one question. At the pilot rate of €35 each, we can cut a vertical excerpt around that moment. Agree the caption language and what names or technical terms need checking.'],
+    sections:[['The episode edit','The €225 package includes a technician-led session and an edit of the switched video up to 30 finished minutes. Supply the intro and outro you want to use. One revision is included.'],
+      ['Clips for social media','A strong short clip usually answers one question. For €35 per clip, we can cut a vertical excerpt around that moment. Agree the caption language and what names or technical terms need checking.'],
       ['One package worked through','An edited episode at €225 plus three vertical clips at €35 each comes to €330 before any applicable VAT. Separate camera originals, extensive restructuring, translation and channel uploads need to be agreed in advance.']],
     faq:[['What is the difference between a switched video and an edited episode?','The switched video keeps the angles the technician chose during recording. An episode edit is a later pass to trim and arrange the material within the agreed scope.'],['Can our editor take over?','Yes. List their requirements in your brief so we can confirm the file formats and any separate in-camera capture before the session.']],related:['podcast-studio','youtube-filming']
   },

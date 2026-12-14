@@ -58,6 +58,14 @@ for(const baseRoute of englishRoutes){
   for(const lang of localeCodes){
     const route=inLanguage(baseRoute,lang), html=pages.get(route);
     assert(html,route+' missing');
+    assert.doesNotMatch(html,/PRIVATE PREVIEW|pre-launch|private draft|studio is in preview|pilot rates|προεπισκόπησ|προσωπικό προσχέδιο|закрытый просмотр|до открытия|личный черновик/iu);
+    assert(html.includes('mailto:admin@uestudios.com.cy'));
+    if(baseRoute==='/contact/'){
+      assert(html.includes('<form id="planner" class="planner" action="/booking.php" method="post">'));
+      assert(html.includes('name="lang" value="'+lang+'"'));
+      for(const field of ['name','email','date','time','show','notes','format','plan','look','clips'])assert(html.includes('name="'+field+'"'));
+      assert.equal(html.includes('type="submit" class="button" disabled'),!live);
+    }
     assert.equal((html.match(/<h1(?:\s|>)/g)||[]).length,1,route+' h1');
     const title=html.match(/<title>(.*?)<\/title>/s)?.[1];
     const desc=html.match(/<meta name="description" content="([^"]+)"/)?.[1];
@@ -88,6 +96,11 @@ for(const baseRoute of englishRoutes){
       if(!attr)continue;
       const raw=attr[1].replaceAll('&amp;','&'), url=new URL(raw,origin+route);
       if(url.origin!==origin)continue;
+      if(tag.startsWith('<form ') && url.pathname==='/booking.php'){
+        if(live)assert(!(await fs.readFile(path.join(root,'booking.php'),'utf8')).includes('@@CATALOG@@'));
+        else await assert.rejects(fs.access(path.join(root,'booking.php')),{code:'ENOENT'});
+        continue;
+      }
       if(icons.has(url.pathname) || url.pathname.startsWith('/assets/')){await fs.access(path.join(root,url.pathname));continue;}
       const target=pages.get(url.pathname);assert(target,route+' missing link '+raw);
       if(url.hash)assert(target.includes('id="'+decodeURIComponent(url.hash.slice(1))+'"'),route+' missing anchor '+raw);

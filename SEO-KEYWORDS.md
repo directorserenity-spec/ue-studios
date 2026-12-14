@@ -18,7 +18,7 @@ Editorial working map for the Limassol studio, 3 November 2026. The 13 page fami
 | `/property-video/` | studio videos for estate agents in Limassol | film buyer FAQ videos for a Limassol estate agency | where can a Cyprus property team record a neighbourhood guide? |
 | `/studio-hire/` | podcast studio hire prices in Limassol | hourly podcast studio hire with or without a technician in Limassol | how much is a podcast studio with a branded backdrop in Cyprus? |
 | `/the-barbers-chair/` | The Barber’s Chair UE Studios | Urban Edge interview show from Limassol | how do I suggest a Cyprus guest for The Barber’s Chair? |
-| `/contact/` | UE Studios session planner | plan a recording session at UE Studios Limassol | how do I prepare a brief for a podcast shoot at UE Studios in Cyprus? |
+| `/contact/` | UE Studios booking | request a recording session at UE Studios Limassol | how do I book a podcast studio with a technician in Limassol? |
 
 English terminology draws on the existing UE keyword bank and local studio descriptions of physical rental, video podcasts, live production and creator filming. The sector-specific questions extend that research to the work UE proposes to deliver. [Cyprus Podcast Studio](https://cypruspodcast.com.cy/) · [Cyprus production services at Black Lemon Projects](https://www.blacklemonprojects.com/services)
 
@@ -38,7 +38,7 @@ English terminology draws on the existing UE keyword bank and local studio descr
 | `/el/property-video/` | βίντεο για κτηματομεσίτες στη Λεμεσό | γυρίσματα σε στούντιο για κτηματομεσιτικό γραφείο στη Λεμεσό | πού μπορώ να γυρίσω βίντεο με απαντήσεις για αγοραστές ακινήτων στην Κύπρο; |
 | `/el/studio-hire/` | τιμές ενοικίασης στούντιο podcast στη Λεμεσό | ενοικίαση στούντιο podcast με την ώρα στη Λεμεσό | πόσο κοστίζει ένα στούντιο με τεχνικό και δικό μου φόντο στην Κύπρο; |
 | `/el/the-barbers-chair/` | The Barber’s Chair εκπομπή του Urban Edge | συνεντεύξεις από τη Λεμεσό στο The Barber’s Chair | πώς προτείνω καλεσμένο από την Κύπρο για το The Barber’s Chair; |
-| `/el/contact/` | οργάνωση γυρίσματος στο UE Studios | προετοιμασία ηχογράφησης στο UE Studios στη Λεμεσό | πώς ετοιμάζω το πλάνο για το podcast μου στο UE Studios στην Κύπρο; |
+| `/el/contact/` | κράτηση στα UE Studios | κράτηση στούντιο για ηχογράφηση στη Λεμεσό | πώς κλείνω στούντιο podcast με τεχνικό στη Λεμεσό; |
 
 Greek studio pages use both Greek service terms and familiar borrowed names such as podcast. Keep the local inflection «στη Λεμεσό» in prose. Use «ηχογράφηση» for sound recording and «βιντεοσκόπηση» or «γύρισμα» when the customer needs video. [YouCast Stories, ελληνικά](https://youcaststories.com/el/) · [Begalidis Media, ελληνικά](https://begalidismedia.com/index.php/studio-rental-for-video-and-photography-in-limassol/?lang=el)
 
@@ -58,7 +58,7 @@ Greek studio pages use both Greek service terms and familiar borrowed names such
 | `/ru/property-video/` | студийное видео для риелторов в Лимассоле | съёмка видеоответов на вопросы покупателей для агентства в Лимассоле | где на Кипре риелтору записать рассказ о районе для клиентов? |
 | `/ru/studio-hire/` | цены на аренду подкаст-студии в Лимассоле | почасовая аренда студии для подкаста с техником в Лимассоле | сколько на Кипре стоит студия для записи подкаста со своим оформлением? |
 | `/ru/the-barbers-chair/` | The Barber’s Chair шоу Urban Edge | интервью с жителями Кипра в шоу The Barber’s Chair | как предложить гостя для The Barber’s Chair в Лимассоле? |
-| `/ru/contact/` | планирование записи в UE Studios | подготовка съёмки в UE Studios в Лимассоле | как составить план записи подкаста в UE Studios на Кипре? |
+| `/ru/contact/` | бронирование UE Studios | заявка на запись в студии в Лимассоле | как забронировать студию подкастов с техником в Лимассоле? |
 
 Russian-language studio listings use «аренда студии», «запись», «съёмка» and «монтаж» for different jobs. Match the verb to the deliverable and use the inflected city name «в Лимассоле». English brand and show names stay recognisable. [YouCast Stories, русский](https://youcaststories.com/ru/) · [Begalidis Media, русский](https://begalidismedia.com/index.php/studio-rental-for-video-and-photography-in-limassol/?lang=ru)
 
@@ -68,6 +68,6 @@ The UE competitor and website brief's keyword bank contains 133 English, 36 Gree
 
 - Give the home page the broad studio-discovery query. Send an interview technique or recording query to the podcast page and a price or hourly-hire query to the rates page. Place the question where the page can answer it with the session steps, handoff, or proposed pricing.
 - For YouTube, write about a physical shoot. Queries for the YouTube Studio login and analytics dashboard belong to Google’s software. Property content concerns studio-based agent interviews and buyer guides. DJ content concerns filming performers at UE Studios. Terms for drone surveys, location shoots, wedding DJ bookings and sound-equipment hire imply different offers.
-- Keep the show discoverable under its own name. Its local interview format is in development. The planner’s conversion is a downloaded brief. Count an actual enquiry or reservation separately once that workflow exists.
+- Keep the show discoverable under its own name. Its local interview format is in development. A successful form submission is an enquiry. Keep file downloads, guest suggestions and confirmed reservations separate.
 - In public-launch QA, open each sitemap URL and verify its status, indexability, matching language, self-canonical and reciprocal alternates. Keep a separate English fallback and check that a switch from a service or sector lands on its equivalent. In private review, keep indexing disabled.
 - After launch, compare Search Console impressions, clicks and click-through rate for each exact landing page and query in Cyprus over the first 28 days, then compare the next 28 days. Use the page language and actual wording of queries to interpret intent. Country alone cannot identify a visitor’s preferred language. If two pages alternate for the same query, check whether the results imply a service, a rate or a branded visit before revising titles or internal links.

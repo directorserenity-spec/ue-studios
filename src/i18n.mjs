@@ -29,7 +29,7 @@ export function localMarkup(markup, code) {
     if (token.startsWith('<')) {
       return token.replace(/ (aria-label|alt|placeholder|href|action)="([^"]*)"/g, (attribute, name, value) => {
         if (name === 'href' || name === 'action') {
-          if (!value.startsWith('/') || value.startsWith('/assets/')) return attribute;
+          if (value==='/booking.php' || !value.startsWith('/') || value.startsWith('/assets/')) return attribute;
           return ' ' + name + '="' + inLanguage(value, code) + '"';
         }
         return ' ' + name + '="' + escapeHTML(translate(decodeHTML(value), code)) + '"';

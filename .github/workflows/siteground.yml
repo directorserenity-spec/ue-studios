@@ -19,6 +19,7 @@ jobs:
           node-version: '22'
       - run: npm run build && npm run check
       - run: npm run release
+      - run: php -l dist/booking.php && python3 scripts/test_booking.py
       - uses: actions/upload-artifact@v4
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
