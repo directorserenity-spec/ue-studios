@@ -49,7 +49,7 @@ jobs:
             if (( bad )); then exit 1; fi
           done < <(find dist -type f -printf '%P\n' | sort)
           echo "Verified all release files on the SiteGround origin over HTTPS."
-      - name: Verify HTTPS redirects, DNS and public sitemap
+      - name: Verify HTTPS redirects, DNS, public sitemap and favicon files
         if: ${{ !cancelled() }}
         shell: bash
         run: |
@@ -70,7 +70,7 @@ jobs:
               dig +time=4 +tries=1 +short @"$ns" "www.$domain" CNAME || echo "DNS query unavailable"
             done
           fi
-          for file in robots.txt sitemap.xml; do
-            curl -fsS --compressed --max-time 25 --retry 2 -o "$RUNNER_TEMP/ue-public" -w 'Public %{url_effective} %{http_code} %{remote_ip}\n' "https://$domain/$file"
+          for file in robots.txt sitemap.xml favicon.ico favicon.png apple-touch-icon.png assets/ue.svg; do
+            curl -fsS --compressed --max-time 25 --retry 2 -o "$RUNNER_TEMP/ue-public" -w 'Public %{url_effective} %{http_code} %{remote_ip} %{content_type}\n' "https://$domain/$file"
             cmp "dist/$file" "$RUNNER_TEMP/ue-public"
           done
