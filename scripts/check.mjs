@@ -36,6 +36,24 @@ function validateAlternates(markup, route, xml=false) {
   if(xml)assert(markup.includes('xhtml:link'));
 }
 
+const icons = new Map([
+  ['/favicon.ico', '16x16 32x32 48x48 64x64'],
+  ['/favicon.png', '96x96'],
+  ['/assets/ue.svg', 'any'],
+  ['/apple-touch-icon.png', '180x180']
+]);
+for (const [file, sizes] of icons) {
+  const data = await fs.readFile(path.join(root,file));
+  if (file.endsWith('.png')) {
+    assert.equal(data.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
+    assert.equal(data.readUInt32BE(16)+'x'+data.readUInt32BE(20),sizes);
+  }
+  if (file.endsWith('.ico')) {
+    assert.equal(data.readUInt32LE(0),65536);
+    const entries = Array.from({length:data.readUInt16LE(4)},(_,i)=>6+16*i);
+    assert.equal(entries.map(i=>data[i]+'x'+data[i+1]).join(' '),sizes);
+  }
+}
 for(const baseRoute of englishRoutes){
   for(const lang of localeCodes){
     const route=inLanguage(baseRoute,lang), html=pages.get(route);
@@ -56,6 +74,12 @@ for(const baseRoute of englishRoutes){
     assert.equal(html.match(/<link rel="canonical" href="([^"]+)">/)?.[1],origin+route);
     assert.equal((html.match(/rel="canonical"/g)||[]).length,1);
     validateAlternates(html,baseRoute);
+    const head=html.split('</head>')[0];
+    for (const [file,sizes] of icons) {
+      const rel=file.startsWith('/apple')?'apple-touch-icon':'icon';
+      const link=head.match(/<link [^>]+>/g).find(tag=>tag.includes('href="'+file+'"'));
+      assert(link?.includes('rel="'+rel+'"') && link.includes('sizes="'+sizes+'"'),route+' missing icon '+file);
+    }
     for(const other of localeCodes)assert(html.includes('href="'+inLanguage(baseRoute,other)+'" data-lang-link="'+other+'"'),route+' switcher');
     const ld=JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/s)[1]);assert.equal(ld[0].inLanguage,lang);assert.equal(ld[0].url,origin+route);
     const ids=[...html.matchAll(/ id="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length,route+' duplicate ID');
@@ -64,7 +88,7 @@ for(const baseRoute of englishRoutes){
       if(!attr)continue;
       const raw=attr[1].replaceAll('&amp;','&'), url=new URL(raw,origin+route);
       if(url.origin!==origin)continue;
-      if(url.pathname.startsWith('/assets/')){await fs.access(path.join(root,url.pathname));continue;}
+      if(icons.has(url.pathname) || url.pathname.startsWith('/assets/')){await fs.access(path.join(root,url.pathname));continue;}
       const target=pages.get(url.pathname);assert(target,route+' missing link '+raw);
       if(url.hash)assert(target.includes('id="'+decodeURIComponent(url.hash.slice(1))+'"'),route+' missing anchor '+raw);
       if(!tag.includes('hreflang=') && !tag.startsWith('<link')){

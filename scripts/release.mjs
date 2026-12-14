@@ -26,7 +26,7 @@ function collect(dir) {
     if (stat.isDirectory()) paths.push(...collect(path));
     else {
       const file = relative(out,path).replaceAll('\\','/');
-      assert(stat.isFile() && /^(?:([a-z0-9-]+\/)*index\.html|assets\/[a-z0-9.-]+\.(?:webp|svg|js|css|json)|sitemap\.xml|robots\.txt)$/.test(file),file);
+      assert(stat.isFile() && /^(?:([a-z0-9-]+\/)*index\.html|assets\/[a-z0-9.-]+\.(?:webp|svg|js|css|json)|favicon\.(?:ico|png)|apple-touch-icon\.png|sitemap\.xml|robots\.txt)$/.test(file),file);
       paths.push(file);
     }
   }
